@@ -1,3 +1,9 @@
+ - After the login dialog that appears when a session is no longer valid,
+   forms could fail to load with "Too few arguments for subroutine
+   'CallBackery::GuiPlugin::AbstractForm::getAllFieldValues'". The request
+   sent again after the login now carries the same data as the first one,
+   and a form also loads when that data is missing.
+
 0.62.1 2026-11-09 21:23:48 +0100 Tobias Oetiker <tobi@oetiker.ch>
 
  - Every worker that exited printed lines such as "Use of uninitialized
