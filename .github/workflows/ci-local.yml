@@ -1,0 +1,85 @@
+name: CI (CallBackery)
+
+# CallBackery's own CI jobs, called from ci.yml. The Playwright tests start
+# the application with e2e/server.pl and log in through the browser.
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: The commit to test; empty on push and pull_request.
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: Playwright
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: '5.40'
+
+      - uses: actions/cache@v6
+        with:
+          path: thirdparty
+          key: e2e-cpan-5.40-${{ hashFiles('Makefile.PL') }}
+
+      # Text::QRCode, a test requirement, builds against libqrencode.
+      - name: Install system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libqrencode-dev
+
+      - name: Build the vendored dependencies
+        run: |
+          perl Makefile.PL
+          if make thirdparty; then
+            :
+          else
+            cat thirdparty/work/*/build.log
+            exit 1
+          fi
+
+      # corepack provisions pnpm from the packageManager field in
+      # e2e/package.json, and must run before setup-node so cache: pnpm finds it.
+      - run: corepack enable
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+          cache-dependency-path: e2e/pnpm-lock.yaml
+
+      - name: Install the browser
+        working-directory: e2e
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+
+      - name: Run the Playwright tests
+        env:
+          CI: 'true'
+        run: make e2e
+
+      - name: Keep the report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Prepare the cache
+        run: rm -f thirdparty/Makefile* && rm -rf thirdparty/work
