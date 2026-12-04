@@ -6,3 +6,6 @@
 ^blib
 ^pm_to_blib
 ^README.md
+^e2e/
+^docs/
+^thirdparty/

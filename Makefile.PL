@@ -75,6 +75,14 @@ sub MY::postamble {
 thirdparty: $tpd/touch
 	mkdir -p $tpd
 
+# The Playwright tests in e2e/: compile the test frontend, start the
+# application with e2e/server.pl and run the browser tests. Needs Node.js,
+# pnpm and the vendored dependencies from 'make thirdparty'.
+e2e: $tpd/touch
+	cd e2e && pnpm install --frozen-lockfile && pnpm run build && pnpm exec playwright install chromium && pnpm exec playwright test
+
+.PHONY: e2e
+
 $tpd/touch: Makefile
 	\$(NOECHO) \$(ECHO) "*** INSTALLING MISSING BITS FOR TESTING ***"
 	curl -L https://cpanmin.us | PERL_CPANM_HOME=$tpd \$(PERL) - -q --notest --local-lib-contained $tpd $modules && touch $tpd/touch

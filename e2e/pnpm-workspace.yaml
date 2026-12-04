@@ -1,0 +1,3 @@
+allowBuilds:
+  '@qooxdoo/framework': false
+  core-js-bundle: false

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://qooxdoo.org/schema/compile-1-0-0.json",
+  "libraries": [".", "../lib/CallBackery/qooxdoo/callbackery"],
+  "targets": [
+    {
+      "type": "source",
+      "outputPath": "compiled/source",
+      "bundle": {
+        "include": "qx.*"
+      }
+    }
+  ],
+  "defaultTarget": "source",
+  "locales": ["en"],
+  "environment": {
+    "qx.icontheme": "Tango"
+  },
+  "applications": [
+    {
+      "class": "cbe2e.Application",
+      "theme": "cbe2e.theme.Theme",
+      "title": "CallBackery E2E",
+      "name": "cbe2e",
+      "bootPath": "source/boot"
+    }
+  ]
+}
