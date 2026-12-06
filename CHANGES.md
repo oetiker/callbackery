@@ -15,10 +15,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+### Fixed
+
+## 0.62.3 - 2026-12-06
+
+### Changed
+
 - Installing CallBackery from CPAN no longer installs CPAN::Uploader. Only the release upload used it.
 - The change log in the CPAN package is now CHANGES.md instead of CHANGES.
-
-### Fixed
 
 ## 0.62.2 - 2026-12-04
 
