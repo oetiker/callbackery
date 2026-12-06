@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   tarball:
-    uses: oposs/repo-infra/.github/workflows/ri-release-perl-mkpl-tarball.yml@feat/perl-mkpl-release
+    uses: oposs/repo-infra/.github/workflows/ri-release-perl-mkpl-tarball.yml@v2
     with:
       version: ${{ inputs.version }}
       ref: ${{ inputs.ref }}
