@@ -1,0 +1,27 @@
+{
+  "$schema": "https://qooxdoo.org/schema/Manifest-2-0-0.json",
+  "info": {
+    "name": "cbe2e",
+    "summary": "CallBackery browser test application",
+    "description": "The smallest application on top of CallBackery, for the Playwright tests.",
+    "homepage": "https://github.com/oetiker/callbackery",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+      {
+        "name": "Tobias Oetiker",
+        "email": "tobi@oetiker.ch"
+      }
+    ],
+    "version": "0.0.0"
+  },
+  "provides": {
+    "namespace": "cbe2e",
+    "encoding": "utf-8",
+    "class": "source/class",
+    "resource": "source/resource",
+    "translation": "source/translation"
+  },
+  "requires": {
+    "@qooxdoo/framework": "^7.9.1"
+  }
+}

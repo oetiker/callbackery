@@ -1,0 +1,17 @@
+{
+  "name": "callbackery-e2e",
+  "private": true,
+  "description": "Browser test of the CallBackery web interface",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "qx compile --warn-as-error",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@qooxdoo/framework": "^7.9.3"
+  }
+}
