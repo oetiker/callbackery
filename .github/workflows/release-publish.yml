@@ -29,7 +29,7 @@ jobs:
   cpan:
     needs: [publish]
     if: needs.publish.outputs.release_id != ''
-    uses: oposs/repo-infra/.github/workflows/ri-publish-cpan.yml@feat/perl-mkpl-release
+    uses: oposs/repo-infra/.github/workflows/ri-publish-cpan.yml@v2
     permissions:
       contents: write
     with:
