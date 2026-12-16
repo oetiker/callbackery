@@ -37,6 +37,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- The login window no longer shows "release X, Y by undefined" when no
+  company name is configured or hide_company is set; it shows just
+  "release X, Y".
+
 ## 0.62.3 - 2026-12-06
 
 ### Changed
