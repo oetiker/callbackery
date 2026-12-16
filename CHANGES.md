@@ -13,6 +13,26 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### New
 
+- Themes can now restyle the parts of the screen that had a fixed look:
+  the page padding (appearance `cb-desktop`), the header (`cb-header`),
+  the footer (`cb-footer`), the login window (`cb-login`, its pane
+  `cb-login/pane`), the button row of forms (`cb-form-buttons`), the
+  table toolbar (`cb-table-toolbar`) and form labels and notes
+  (`cb-noteform-label`, `cb-noteform-note`); the two button rows also
+  take a `buttonSpacing`. A theme that does not define these names looks
+  exactly as before.
+
+- Themes can set the colour of the footer text and links and of the
+  release line on the login window (colour `cb-footer-text`), and of the
+  veil behind dialogs (colour `cb-blocker`, 70% opaque unless the colour
+  has its own transparency). Without them the text stays #444 and the
+  veil white, so a dark theme no longer has to live with a white veil and
+  unreadable footer.
+
+- Applications can add a bar across the whole window above the centred
+  desktop: `getDesktopContainer()` on the application returns the column
+  the desktop sits in.
+
 ### Changed
 
 ### Fixed
