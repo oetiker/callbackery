@@ -15,6 +15,40 @@ test('the login screen renders', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
 });
 
+// The release line names the company only when one is configured; the
+// server config has one, so the test answers getBaseConfig without it.
+const withoutCompany = async (page, patch) => {
+  await page.route(/QX-JSON-RPC/, async (route) => {
+    if (!(route.request().postData() || '').includes('"getBaseConfig"')) {
+      return route.continue();
+    }
+    const response = await route.fetch();
+    const body = await response.json();
+    Object.assign(body.result, patch);
+    return route.fulfill({ response, json: body });
+  });
+};
+
+const releaseLine = (page) => page.locator('[qxclass="qx.ui.basic.Label"]')
+  .filter({ hasText: /^release / });
+
+test('the release line names the company', async ({ page }) => {
+  await page.goto('/');
+  await expect(releaseLine(page)).toContainText(/ by CallBackery$/);
+});
+
+for (const [name, patch] of [
+  ['no company name', { company_name: '' }],
+  ['hide_company set', { hide_company: true }],
+]) {
+  test(`the release line has no "by" with ${name}`, async ({ page }) => {
+    await withoutCompany(page, patch);
+    await page.goto('/');
+    await expect(releaseLine(page)).toHaveText(/^release \S+, .+$/);
+    await expect(releaseLine(page)).not.toContainText(/ by |undefined/);
+  });
+}
+
 test('a wrong password keeps the login screen', async ({ page }) => {
   await page.goto('/');
   await page.locator('input[name="cbUsername"]').fill('e2e');
