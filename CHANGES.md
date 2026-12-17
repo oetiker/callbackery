@@ -40,6 +40,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- A field that a form check marked red no longer stays red after the
+  user fixes the problem in another field, such as a "To" date set
+  before the "From" date: a change of one field checks every field
+  that is still marked once more.
+
 - The login window no longer shows "release X, Y by undefined" when no
   company name is configured or hide_company is set; it shows just
   "release X, Y".
