@@ -17,10 +17,13 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   the page padding (appearance `cb-desktop`), the header (`cb-header`),
   the footer (`cb-footer`), the login window (`cb-login`, its pane
   `cb-login/pane`), the button row of forms (`cb-form-buttons`), the
-  table toolbar (`cb-table-toolbar`) and form labels and notes
-  (`cb-noteform-label`, `cb-noteform-note`); the two button rows also
-  take a `buttonSpacing`. A theme that does not define these names looks
-  exactly as before.
+  table toolbar (`cb-table-toolbar`), form labels, notes and section
+  titles (`cb-noteform-label`, `cb-noteform-note`,
+  `cb-noteform-header`) and the gap between form fields (`cb-noteform`
+  with `fieldGap`); the two button rows also take a `buttonSpacing`. A
+  themed form label has no colon, and a field with an empty label gets
+  no label row. A theme that does not define these names looks exactly
+  as before.
 
 - Themes can set the colour of the footer text and links and of the
   release line on the login window (colour `cb-footer-text`), and of the
