@@ -13,6 +13,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### New
 
+### Changed
+
+### Fixed
+
+## 0.63.0 - 2026-12-17
+
+### New
+
 - Themes can now restyle the parts of the screen that had a fixed look:
   the page padding (appearance `cb-desktop`), the header (`cb-header`),
   the footer (`cb-footer`), the login window (`cb-login`, its pane
@@ -35,8 +43,6 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Applications can add a bar across the whole window above the centred
   desktop: `getDesktopContainer()` on the application returns the column
   the desktop sits in.
-
-### Changed
 
 ### Fixed
 
