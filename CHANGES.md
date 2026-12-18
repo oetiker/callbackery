@@ -17,6 +17,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- A date-time form field without a date now stays empty and shows its
+  placeholder. Before, a form that loaded no date kept showing the date
+  of the record shown before, and an empty field sent today 00:00 to the
+  server, so two empty fields looked like an equal date range.
+
 ## 0.63.0 - 2026-12-17
 
 ### New
