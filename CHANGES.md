@@ -22,6 +22,15 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   of the record shown before, and an empty field sent today 00:00 to the
   server, so two empty fields looked like an equal date range.
 
+- A date typed into a date-time form field that is not a real date, such
+  as 32.13.2027, now stays as typed and the field turns red with
+  "Invalid date"; the form does not save until it is corrected. Before,
+  the text was silently replaced by today's date.
+
+- A time typed as 8:5 in a date-time form field is shown as 08:05 as soon
+  as the field is left, and reading the form no longer rewrites the time
+  field.
+
 ## 0.63.0 - 2026-12-17
 
 ### New
