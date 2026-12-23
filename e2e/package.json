@@ -12,6 +12,6 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
-    "@qooxdoo/framework": "^7.9.3"
+    "@qooxdoo/framework": "^7.9.4"
   }
 }
